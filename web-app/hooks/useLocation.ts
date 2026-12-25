@@ -6,6 +6,13 @@ import { getUserLocation, LocationResult, reverseGeocode } from '@/lib/location'
 
 export type UseLocationOptions = {
   autoSave?: boolean
+  /**
+   * Never trigger the browser's permission prompt: only detect when the user has
+   * already granted location (or the native app supplies it). Use this for
+   * passive uses such as showing a city, so the prompt appears only when the user
+   * asks for something that needs location.
+   */
+  onlyIfGranted?: boolean
   onDetected?: (loc: LocationResult) => void
 }
 
@@ -17,8 +24,20 @@ export type UseLocationReturn = {
   refresh: () => void
 }
 
+/** True when detecting location cannot show a permission prompt. */
+async function canDetectWithoutPrompt(): Promise<boolean> {
+  if (typeof window === 'undefined') return false
+  if (window.__nativeLocation || typeof window.Android?.getLocation === 'function') return true
+  try {
+    const status = await navigator.permissions?.query({ name: 'geolocation' as PermissionName })
+    return status?.state === 'granted'
+  } catch {
+    return false
+  }
+}
+
 export function useLocation(options: UseLocationOptions = {}): UseLocationReturn {
-  const { autoSave = true, onDetected } = options
+  const { autoSave = true, onlyIfGranted = false, onDetected } = options
 
   const [location, setLocation] = useState<LocationResult | null>(null)
   const [city, setCity] = useState<string | null>(null)
@@ -40,6 +59,10 @@ export function useLocation(options: UseLocationOptions = {}): UseLocationReturn
 
     ;(async () => {
       try {
+        if (onlyIfGranted && !(await canDetectWithoutPrompt())) {
+          if (!cancelled) setLoading(false)
+          return
+        }
         const loc = await getUserLocation()
         if (cancelled) return
         setLocation(loc)
@@ -94,7 +117,7 @@ export function useLocation(options: UseLocationOptions = {}): UseLocationReturn
     return () => {
       cancelled = true
     }
-  }, [autoSave, tick])
+  }, [autoSave, onlyIfGranted, tick])
 
   return { location, city, loading, error, refresh }
 }

@@ -115,7 +115,7 @@ export function HomeView({
   onNavigateToNutrition,
 }: HomeViewProps) {
   const [showBreakdown, setShowBreakdown] = useState(false)
-  const { city: detectedCity, location: detectedLocation } = useLocation({ autoSave: true })
+  const { city: detectedCity, location: detectedLocation } = useLocation({ autoSave: true, onlyIfGranted: true })
   const { summary: nutrition, loading: nutritionLoading } = useTodayNutrition()
 
   const now = new Date()

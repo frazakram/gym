@@ -37,8 +37,8 @@
 @keyframes gb-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
 @keyframes gb-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-10px, 8px) scale(1.04); } }
 /* Top padding leaves room for the dashboard's fixed menu button. */
-.gb-hero-inner { position: relative; padding-top: calc(72px + env(safe-area-inset-top, 0px)); padding-bottom: 104px; display: flex; flex-direction: column; gap: 30px; }
-.gb-hero-short .gb-hero-inner { padding-bottom: 40px; gap: 28px; }
+.gb-hero-inner { position: relative; padding-top: calc(64px + env(safe-area-inset-top, 0px)); padding-bottom: 84px; display: flex; flex-direction: column; gap: 22px; }
+.gb-hero-short .gb-hero-inner { padding-bottom: 32px; gap: 22px; }
 
 .gb-who { background: var(--gb-surface); color: var(--gb-ink); border-radius: 18px; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--gb-shadow-card); }
 .gb-avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--gb-pink-tint); color: var(--gb-lav-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: var(--gb-text-md); flex: none; }
@@ -58,7 +58,9 @@ button.gb-hero-pill { cursor: pointer; font-family: inherit; }
 
 /* ---------- Page header (every screen except Home) ---------- */
 .gb-page-hero { border-radius: 0 0 28px 28px; }
-.gb-page-hero .gb-hero-inner { padding-top: calc(72px + env(safe-area-inset-top, 0px)); padding-bottom: 26px; gap: 14px; }
+/* The floating menu button (fixed, top-left, 44px) sits on the title row: the row is inset to make room, so the hero needs no empty strip above it. */
+.gb-page-hero .gb-hero-inner { padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: 22px; gap: 12px; }
+.gb-page-hero .gb-page-title-row { padding-left: 56px; min-height: 44px; }
 .gb-page-title-row { display: flex; align-items: center; gap: 12px; }
 .gb-page-title-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .gb-page-title { font-family: var(--font-gb-app), ui-sans-serif, system-ui, sans-serif; font-size: var(--gb-text-2xl); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #FFFFFF; margin: 0; overflow-wrap: anywhere; }
@@ -76,7 +78,7 @@ button.gb-hero-pill { cursor: pointer; font-family: inherit; }
 .gb-page-hero .gb-blob:nth-of-type(2) { top: auto; }
 
 /* ---------- Action bar (overlaps the hero) ---------- */
-.gb-overlap { position: relative; margin-top: -76px; }
+.gb-overlap { position: relative; margin-top: -56px; }
 .gb-action-bar { background: var(--gb-surface); border-radius: 20px; padding: 12px 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); box-shadow: var(--gb-shadow-soft); }
 .gb-action-bar > button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0; font: inherit; font-size: var(--gb-text-base); font-weight: 600; color: var(--gb-ink); cursor: pointer; border-radius: 0; }
 .gb-action-bar > * + * { border-left: 1px solid var(--gb-line) !important; }
@@ -186,7 +188,7 @@ html.gb-vt-theme::view-transition-new(root) { animation: gb-reveal 560ms var(--g
 .gb-empty-note { font-size: var(--gb-text-sm); color: var(--gb-muted); text-align: center; padding: 4px 8px 8px; }
 
 /* ---------- Menu list (Profile shortcuts, Eat meal plan) ---------- */
-.gb-menu-list { list-style: none; margin: 0; padding: 0; background: var(--gb-surface); border: 1px solid var(--gb-line); border-radius: 22px; overflow: hidden; font-family: var(--font-gb-app), ui-sans-serif, system-ui, sans-serif; }
+.gb-menu-list { list-style: none; padding: 0; background: var(--gb-surface); border: 1px solid var(--gb-line); border-radius: 22px; overflow: hidden; font-family: var(--font-gb-app), ui-sans-serif, system-ui, sans-serif; }
 .gb-menu-list li + li { border-top: 1px solid var(--gb-line); }
 .gb-menu-list button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 56px; border: 0; background: transparent; color: var(--gb-ink); font: inherit; font-size: var(--gb-text-md); font-weight: 600; text-align: left; cursor: pointer; }
 .gb-menu-list .gb-chip { width: 40px; height: 40px; border-radius: 12px; box-shadow: none; }

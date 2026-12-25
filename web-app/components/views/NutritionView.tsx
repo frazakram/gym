@@ -155,8 +155,16 @@ export function NutritionView({ profile, onOpenMealPlan }: NutritionViewProps) {
         </div>
       </PageHero>
       <div className="px-4 py-6 space-y-5">
+      {/* Log food CTA */}
+      <button
+        onClick={() => setLogOpen(true)}
+        className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl text-sm font-semibold text-accent-ink bg-gradient-to-r from-primary to-primary-light shadow-lg active:scale-[0.98] transition-transform"
+      >
+        <Plus className="w-5 h-5" /> Log food
+      </button>
+
       {/* Daily progress / goal setup */}
-      <GlassCard className="p-5">
+      <GlassCard className={hasGoals || loading ? "p-5" : "p-4"}>
         {loading ? (
           <div className="flex justify-center py-10">
             <Loader2 className="w-6 h-6 text-primary animate-spin" />
@@ -179,19 +187,19 @@ export function NutritionView({ profile, onOpenMealPlan }: NutritionViewProps) {
             <MacroProgress totals={summary?.totals ?? { calories: 0, protein_g: 0, carb_g: 0, fat_g: 0 }} goals={goals} />
           </>
         ) : (
-          <div className="text-center py-4">
-            <div className="w-14 h-14 rounded-2xl bg-primary/12 border border-primary/20 flex items-center justify-center mx-auto mb-3">
-              <Flame className="w-7 h-7 text-primary-light" />
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 shrink-0 rounded-xl bg-primary/12 border border-primary/20 flex items-center justify-center">
+              <Flame className="w-5 h-5 text-primary-light" />
             </div>
-            <h3 className="text-lg font-bold text-white font-display mb-1">Set your daily targets</h3>
-            <p className="text-sm text-muted mb-4 max-w-xs mx-auto">
-              Calculate calories &amp; macros from your body stats, or enter them manually.
-            </p>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-sm font-bold text-white font-display">Set your daily targets</h3>
+              <p className="text-xs text-muted">Calories and macros from your body stats.</p>
+            </div>
             <button
               onClick={() => setGoalsOpen(true)}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-accent-ink bg-gradient-to-r from-primary to-primary-light shadow-lg active:scale-95 transition-transform"
+              className="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-accent-ink bg-gradient-to-r from-primary to-primary-light active:scale-95 transition-transform"
             >
-              Set up goals
+              Set up
             </button>
           </div>
         )}
@@ -204,14 +212,6 @@ export function NutritionView({ profile, onOpenMealPlan }: NutritionViewProps) {
           items={[{ label: 'Meal plan', detail: 'Your AI week of meals, built around your goal', icon: Utensils, tint: 'mint', onClick: onOpenMealPlan }]}
         />
       )}
-
-      {/* Log food CTA */}
-      <button
-        onClick={() => setLogOpen(true)}
-        className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl text-sm font-semibold text-accent-ink bg-gradient-to-r from-primary to-primary-light shadow-lg active:scale-[0.98] transition-transform"
-      >
-        <Plus className="w-5 h-5" /> Log food
-      </button>
 
       {/* Quick log (recent + favorites) */}
       {quickFoods.length > 0 && (

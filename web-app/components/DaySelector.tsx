@@ -14,7 +14,7 @@ export function DaySelector({ selectedDay, onDayChange, daysInRoutine = 7 }: Day
 
   return (
     <div className="w-full overflow-x-auto scrollbar-hide">
-      <div className="flex gap-2 px-4 py-3 min-w-max">
+      <div className="flex gap-1.5 px-4 py-3">
         {days.slice(0, daysInRoutine).map((day, index) => {
           const isSelected = selectedDay === index
           const isToday = today === index
@@ -25,7 +25,7 @@ export function DaySelector({ selectedDay, onDayChange, daysInRoutine = 7 }: Day
               whileTap={{ scale: 0.95 }}
               onClick={() => onDayChange(index)}
               className={`
-                relative px-4 py-2.5 rounded-xl min-w-[60px] font-semibold text-sm
+                relative flex-1 min-w-0 px-1 py-2.5 rounded-xl text-center font-semibold text-sm
                 transition-all duration-200
                 ${isSelected
                   ? 'bg-primary/20 border border-primary/40 text-primary-dark dark:text-gray-50 font-bold shadow-[0_12px_34px_rgba(47,58,143,0.16)]'

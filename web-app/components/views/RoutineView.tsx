@@ -10,7 +10,6 @@ import { GlassCard } from '../ui/GlassCard'
 import { SectionHeader } from '../ui/SectionHeader'
 import { AnimatedButton } from '../ui/AnimatedButton'
 import { Collapsible } from '../ui/Collapsible'
-import { parseSetsReps } from '@/lib/setsReps'
 import { ExerciseListSkeleton } from '../ui/SkeletonLoader'
 import { RestDayCard } from '../ui/RestDayCard'
 import { RestDayPickerModal } from '../ui/RestDayPickerModal'
@@ -140,7 +139,7 @@ export function RoutineView({
         <GlassCard className="p-4">
           <SectionHeader
             title={isRestDay ? "Rest Day" : "Workout"}
-            subtitle={isRestDay ? "Take time to recover" : "Everything you need in one flow"}
+            subtitle={isRestDay ? "Take time to recover" : undefined}
             right={
               !isRestDay ? (
                 <div className="text-xs text-slate-200/80 glass-soft px-2.5 py-1 rounded-full border border-primary/10 flex items-center gap-1">
@@ -164,7 +163,6 @@ export function RoutineView({
               </div>
             ) : (
               currentDay?.exercises?.map((exercise, index) => {
-                const meta = parseSetsReps(exercise.sets_reps)
                 return (
                   <div
                     key={index}
@@ -174,28 +172,8 @@ export function RoutineView({
                       {index + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-white/90 truncate">{exercise.name}</p>
-                      <p className="mt-0.5 text-xs text-muted truncate">{exercise.sets_reps}</p>
-                    </div>
-
-                    <div className="shrink-0 flex flex-col items-end gap-1 text-xs text-slate-200/80">
-                      <div className="flex items-center gap-1.5">
-                        {typeof meta.sets === 'number' ? (
-                          <span className="inline-flex items-center rounded-full bg-primary/15 border border-primary/30 text-white font-medium px-2 py-0.5">
-                            {meta.sets} sets
-                          </span>
-                        ) : null}
-                        {typeof meta.reps === 'number' ? (
-                          <span className="inline-flex items-center rounded-full bg-brand-cyan/15 border border-brand-cyan/30 text-white font-medium px-2 py-0.5">
-                            {meta.reps} reps
-                          </span>
-                        ) : null}
-                      </div>
-                      {typeof meta.restSeconds === 'number' ? (
-                        <span className="inline-flex items-center rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-white font-medium">
-                          Rest {meta.restSeconds}s
-                        </span>
-                      ) : null}
+                      <p className="text-sm font-semibold text-white/90 leading-snug">{exercise.name}</p>
+                      <p className="mt-0.5 text-xs text-muted leading-snug">{exercise.sets_reps}</p>
                     </div>
                   </div>
                 )
