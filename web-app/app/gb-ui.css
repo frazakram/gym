@@ -37,9 +37,11 @@
 @keyframes gb-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
 @keyframes gb-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-10px, 8px) scale(1.04); } }
 /* Top padding leaves room for the dashboard's fixed menu button. */
-.gb-hero-inner { position: relative; padding-top: calc(64px + env(safe-area-inset-top, 0px)); padding-bottom: 84px; display: flex; flex-direction: column; gap: 22px; }
+.gb-hero-inner { position: relative; padding-top: calc(16px + env(safe-area-inset-top, 0px)); padding-bottom: 84px; display: flex; flex-direction: column; gap: 22px; }
 .gb-hero-short .gb-hero-inner { padding-bottom: 32px; gap: 22px; }
 
+/* Home: the greeting card shares the row with the floating menu button (fixed, 44px, top-left). */
+.gb-hero .gb-who { margin-left: 56px; }
 .gb-who { background: var(--gb-surface); color: var(--gb-ink); border-radius: 18px; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--gb-shadow-card); }
 .gb-avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--gb-pink-tint); color: var(--gb-lav-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: var(--gb-text-md); flex: none; }
 .gb-who-name { font-size: var(--gb-text-md); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

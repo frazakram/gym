@@ -155,9 +155,9 @@ export function HomeView({
       <h1 className="gb-visually-hidden">Today</h1>
 
       <div className={`gb-hero${showActions ? '' : ' gb-hero-short'}`}>
-        <span className="gb-blob" aria-hidden="true" style={{ ...rise(0), right: -86, top: -96, width: 270, height: 270 }} />
-        <span className="gb-blob" aria-hidden="true" style={{ ...rise(1), left: -52, top: 236, width: 104, height: 104 }} />
-        <span className="gb-blob" aria-hidden="true" style={{ ...rise(2), right: 26, top: 270, width: 64, height: 64 }} />
+        <span className="gb-blob" aria-hidden="true" style={{ ...rise(0), right: -80, top: -130, width: 230, height: 230 }} />
+        <span className="gb-blob" aria-hidden="true" style={{ ...rise(1), left: -52, top: 190, width: 104, height: 104 }} />
+        <span className="gb-blob" aria-hidden="true" style={{ ...rise(2), right: 26, top: 214, width: 64, height: 64 }} />
         <div className="gb-hero-inner gb-gutter">
           <div className="gb-who gb-rise" style={rise(0)}>
             <span className="gb-avatar" aria-hidden="true">{getInitials(name)}</span>
