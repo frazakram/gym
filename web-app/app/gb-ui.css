@@ -44,7 +44,7 @@
 .gb-hero .gb-who { margin-left: 56px; }
 .gb-who { background: var(--gb-surface); color: var(--gb-ink); border-radius: 18px; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px; box-shadow: var(--gb-shadow-card); }
 .gb-avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--gb-pink-tint); color: var(--gb-lav-text); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: var(--gb-text-md); flex: none; }
-.gb-who-name { font-size: var(--gb-text-md); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gb-who-name { font-size: var(--gb-text-md); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; } /* wraps: the card shares its row with the menu button, so a long name must not be cut off */
 .gb-who-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; font-size: var(--gb-text-sm); color: var(--gb-muted); white-space: nowrap; }
 .gb-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--gb-ok); display: inline-block; margin-right: 6px; }
 .gb-sep { width: 1px; height: 12px; background: var(--gb-line); display: inline-block; }
