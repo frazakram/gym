@@ -9,6 +9,7 @@ import { storeSessionIndicator } from '@/lib/useSessionPersistence'
 import { csrfFetch } from '@/lib/useCsrf'
 import { toastError } from '@/lib/toast'
 import { googleSignInErrorMessage } from '@/lib/google-signin-errors'
+import { describeAuthFailure } from '@/lib/auth-errors'
 import { Mail, Lock } from 'lucide-react'
 
 const staggerItem = (delay: number) => ({
@@ -67,26 +68,37 @@ export default function LoginPage() {
       }
     }
 
+    const action = isLogin ? 'login' : 'register'
+    const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register'
+
+    let response: Response
     try {
-      const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register'
-      const response = await csrfFetch(endpoint, {
+      response = await csrfFetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       })
+    } catch {
+      // The request never got an answer: this is the only case that is the user's connection.
+      const failure = describeAuthFailure({ kind: 'network' })
+      toastError(failure.title, failure.description)
+      setIsLoginFailed(true)
+      setLoading(false)
+      return
+    }
 
-      const data = await response.json()
+    // A gateway timeout or crash page is not JSON: treat it as a server problem.
+    const data = await response.json().catch(() => null)
 
-      if (!response.ok) {
-        const msg = typeof data?.error === 'string' && data.error.length < 200
-          ? data.error
-          : 'Something went wrong. Please try again.'
-        toastError(isLogin ? 'Login failed' : 'Registration failed', msg)
-        setIsLoginFailed(true)
-        setLoading(false)
-        return
-      }
+    if (!response.ok || data === null) {
+      const failure = describeAuthFailure({ kind: 'response', action, status: response.status, message: data?.error })
+      toastError(failure.title, failure.description)
+      setIsLoginFailed(true)
+      setLoading(false)
+      return
+    }
 
+    try {
       // Store session indicator in localStorage for Android persistence
       storeSessionIndicator()
 
@@ -107,8 +119,8 @@ export default function LoginPage() {
         router.replace('/onboarding')
       }
     } catch {
-      toastError('Could not connect', 'Check your internet connection and try again.')
-      setIsLoginFailed(true)
+      // Signed in, but the browser would not save the session indicator (private mode, storage full).
+      toastError('Signed in, but something went wrong', 'Please reload the page.')
       setLoading(false)
     }
   }

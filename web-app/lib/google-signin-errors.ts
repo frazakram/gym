@@ -11,6 +11,7 @@ const GOOGLE_SIGN_IN_ERRORS: Record<string, SignInErrorMessage> = {
   google_not_configured: { title: 'Google sign-in is unavailable', description: 'Please sign in with your username and password.' },
   google_missing_code: { title: 'Google sign-in expired', description: RETRY },
   google_state_mismatch: { title: 'Google sign-in expired', description: RETRY },
+  google_server_error: { title: 'Sign-in is temporarily unavailable', description: 'Our server is having trouble right now. Please try again in a few minutes.' },
 };
 
 const GENERIC_GOOGLE_ERROR: SignInErrorMessage = { title: 'Google sign-in failed', description: RETRY };

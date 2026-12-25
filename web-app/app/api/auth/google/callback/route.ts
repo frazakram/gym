@@ -9,6 +9,13 @@ export const runtime = "nodejs";
 
 const GOOGLE_JWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/oauth2/v3/certs"));
 
+/** Name and message only (never the request, cookies or tokens), so a failed sign-in can be diagnosed from the logs. */
+function logGoogleCallbackFailure(stage: "exchange" | "database", err: unknown) {
+  const name = err instanceof Error ? err.name : typeof err;
+  const message = err instanceof Error ? err.message : String(err);
+  console.error(`[google-signin] ${stage} failed: ${name}: ${message.slice(0, 400)}`);
+}
+
 export async function GET(request: NextRequest) {
   try {
     const clientId = process.env.GOOGLE_CLIENT_ID || "";
@@ -52,8 +59,9 @@ export async function GET(request: NextRequest) {
     });
 
     if (!tokenRes.ok) {
+      // Google's error body is {error, error_description} (e.g. redirect_uri_mismatch): safe to log, truncated.
       const t = await tokenRes.text().catch(() => "");
-      throw new Error(`Google token exchange failed: HTTP ${tokenRes.status} ${t}`);
+      throw new Error(`Google token exchange failed: HTTP ${tokenRes.status} ${t.slice(0, 300)}`);
     }
 
     const tokenJson = (await tokenRes.json()) as { id_token?: string };
@@ -71,17 +79,25 @@ export async function GET(request: NextRequest) {
     if (!email) throw new Error("Google token missing email");
     if (!emailVerified) throw new Error("Google email is not verified");
 
-    // Ensure DB exists, then upsert user by email (username == email)
-    await initializeDatabase();
-
-    let userId = await getUserIdByUsername(email);
-    if (!userId) {
-      const created = await createUserWithRandomPassword(email);
-      userId = created?.id ?? null;
+    // Ensure DB exists, then upsert user by email (username == email). A failure here is
+    // our server (usually the database), not the user's Google account: say so.
+    let userId: number | null = null;
+    let sessionVersion = 0;
+    try {
+      await initializeDatabase();
+      userId = await getUserIdByUsername(email);
+      if (!userId) {
+        const created = await createUserWithRandomPassword(email);
+        userId = created?.id ?? null;
+      }
+      if (!userId) throw new Error("Failed to create user");
+      sessionVersion = (await getSessionVersion(userId)) ?? 0;
+    } catch (dbErr: unknown) {
+      logGoogleCallbackFailure("database", dbErr);
+      return redirectToLogin("google_server_error");
     }
-    if (!userId) throw new Error("Failed to create user");
 
-    const sessionToken = await createSession(userId, (await getSessionVersion(userId)) ?? 0);
+    const sessionToken = await createSession(userId, sessionVersion);
 
     const res = NextResponse.redirect(new URL(returnTo, origin));
     // Set session cookie (same options as setSessionCookie)
@@ -96,7 +112,8 @@ export async function GET(request: NextRequest) {
     res.cookies.set("google_oauth_state", "", { path: "/", maxAge: 0 });
     res.cookies.set("google_oauth_return_to", "", { path: "/", maxAge: 0 });
     return res;
-  } catch (_err: unknown) {
+  } catch (err: unknown) {
+    logGoogleCallbackFailure("exchange", err);
     const origin = request.nextUrl.origin;
     const url = new URL("/login", origin);
     url.searchParams.set("error", "google_failed");
